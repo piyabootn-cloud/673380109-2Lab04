@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lab04-1 jQuery DOM Example</title>
+    <script src="js/jquery-4.1.0.min.js"></script>
+
+    <style>
+        #example {
+            width: 280px;
+            border: 1px solid black;
+            border-top: 8px solid #455a64;
+            padding: 8px;
+            margin: 20px auto;
+        }
+
+        #example h3 {
+            font-weight: normal;
+        }
+
+        #animals img {
+            width: 125px;
+            height: auto;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 8px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+<p style="margin:8px"><a href="index.html">← กลับหน้าเมนู</a></p>
+
+    <div id="example">
+
+        <h3 id="heading">DOM Example</h3>
+
+        <ul id="colorlist">
+            <li id="red">Red</li>
+            <li id="green">Green</li>
+            <li>Blue</li>
+            <li>Yellow</li>
+            <li>Grey</li>
+            <li>Black</li>
+        </ul>
+
+        <ol id="animals">
+            <li>Dog</li>
+            <li>Cat</li>
+        </ol>
+
+    </div>
+
+    <button type="button" id="btnChange">Change!</button>
+
+    <script>
+        $("#btnChange").on("click", function () {
+            // 1. เปลี่ยนหัวข้อ
+            $("#heading").text("My Lab04 jQuery DOM Example");
+
+            // 2. เปลี่ยนสีข้อความให้ตรงกับชื่อสี
+            $("#colorlist li").each(function () {
+                $(this).css("color", $(this).text().trim());
+            });
+
+            // 3. เปลี่ยน Dog และ Cat เป็นรูปภาพ
+            $("#animals li").eq(0).html('<img src="01.jpg" alt="หมา">');
+            $("#animals li").eq(1).html('<img src="02.jpg" alt="แมว">');
+
+            // 4. เพิ่มรูปหนู (เพิ่มครั้งเดียว)
+            if ($("#rat").length === 0) {
+                $("#animals").append('<li id="rat"><img src="03.jpg" alt="หนู"></li>');
+            }
+        });
+    </script>
+
+</body>
+</html>
